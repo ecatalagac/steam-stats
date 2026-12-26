@@ -1,4 +1,5 @@
 import glob
+import sys
 from datetime import datetime
 
 games = []
@@ -13,6 +14,9 @@ def get_value(path, key):
 
 def get_play(game):
     return game["lastPlayed"]
+
+def get_size(game):
+    return game["size"]
 
 def format_size(size):
     if size>=1_000_000_000:
@@ -31,7 +35,16 @@ for path in glob.glob(r"C:\Program Files (x86)\Steam\steamapps\appmanifest_*.acf
     if name != "Steamworks Common Redistributables":
         game = {"name": name, "lastPlayed": lastPlayed, "size": size}
         games.append(game)
-games.sort(key=get_play)
+
+choice = "lastPlayed"
+if len(sys.argv) > 1:
+    choice = sys.argv[1]
+
+if choice == "size":
+    games.sort(key=get_size, reverse=True)
+else:
+    games.sort(key=get_play)
+
 total = 0
 
 for game in games:
