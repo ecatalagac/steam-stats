@@ -32,6 +32,7 @@ for path in glob.glob(r"C:\Program Files (x86)\Steam\steamapps\appmanifest_*.acf
         game = {"name": name, "lastPlayed": lastPlayed, "size": size}
         games.append(game)
 games.sort(key=get_play)
+total = 0
 
 for game in games:
     print(game['name'], end=" | ")
@@ -40,3 +41,6 @@ for game in games:
     else:
         print("No data", end=" | ")
     print(format_size(game['size']))
+    total = total + game['size']
+
+print(f"{len(games)} games installed, {format_size(total)} total")
