@@ -1,6 +1,8 @@
 import glob
 import sys
 from datetime import datetime
+import os
+
 
 games = []
 
@@ -29,11 +31,12 @@ def format_size(size):
 
 for path in glob.glob(r"C:\Program Files (x86)\Steam\steamapps\appmanifest_*.acf"):
     name = get_value(path, "name")
+    appid = get_value(path, "appid")
     lastPlayed = int(get_value(path, "LastPlayed"))
     size = int(get_value(path, "SizeOnDisk"))
 
     if name != "Steamworks Common Redistributables":
-        game = {"name": name, "lastPlayed": lastPlayed, "size": size}
+        game = {"name": name, "appid": appid, "lastPlayed": lastPlayed, "size": size}
         games.append(game)
 
 choice = "lastPlayed"
@@ -47,13 +50,28 @@ else:
 
 total = 0
 
+counter_notime = 0
+total_notime = 0
+
 for game in games:
     print(game['name'], end=" | ")
     if game['lastPlayed'] != 0:
         print(datetime.fromtimestamp(game['lastPlayed']).strftime("%d %B %Y"), end=" | ")
     else:
         print("No data", end=" | ")
+        total_notime = total_notime + game['size']
+        counter_notime = counter_notime + 1
     print(format_size(game['size']))
     total = total + game['size']
 
 print(f"{len(games)} games installed, {format_size(total)} total")
+
+if counter_notime>0:
+    print(f"{counter_notime} games not played since install, {format_size(total_notime)} total")
+    answer = input("Uninstall unused games? y/n")
+    if answer == "y":
+        for game in games:
+            if game['lastPlayed'] == 0:
+                os.startfile(f"steam://uninstall/{game['appid']}")
+                print(f"Uninstalled {game['name']}")
+
