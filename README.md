@@ -2,4 +2,4 @@
 
 # Steam Stats
 
-Goes through installed games on steam and tells you've which you've played the least
+Goes through installed games on steam and tells you which you've played the least
