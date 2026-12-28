@@ -20,6 +20,9 @@ def get_play(game):
 def get_size(game):
     return game["size"]
 
+def get_name(game):
+    return game["name"]
+
 def format_size(size):
     if size>=1_000_000_000:
         return f"{size/1000000000:.2f} GB"
@@ -45,6 +48,8 @@ if len(sys.argv) > 1:
 
 if choice == "size":
     games.sort(key=get_size, reverse=True)
+elif choice == "name":
+    games.sort(key=get_name)
 else:
     games.sort(key=get_play)
 
@@ -78,10 +83,13 @@ print(f"{len(games)} games installed, {format_size(total)} total")
 
 if counter_notime>0:
     print(f"{counter_notime} games not played since install, {format_size(total_notime)} total")
-    answer = input("Uninstall unused games? y/n")
+    for game in games:
+        if game['lastPlayed'] == 0:
+            print(f"- {game['name']}")
+    answer = input("Uninstall unused games? y/n ")
     if answer == "y":
         for game in games:
             if game['lastPlayed'] == 0:
                 os.startfile(f"steam://uninstall/{game['appid']}")
-                print(f"Uninstalled {game['name']}")
+                print(f"Asked Steam to uninstall {game['name']}")
 
