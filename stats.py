@@ -87,7 +87,7 @@ if counter_notime>0:
         if game['lastPlayed'] == 0:
             print(f"- {game['name']}")
     answer = input("Uninstall unused games? y/n ")
-    if answer == "y":
+    if answer.lower() == "y":
         for game in games:
             if game['lastPlayed'] == 0:
                 os.startfile(f"steam://uninstall/{game['appid']}")
