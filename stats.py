@@ -53,6 +53,11 @@ elif choice == "name":
 else:
     games.sort(key=get_play)
 
+longest = 0
+for game in games:
+    if len(game['name']) > longest:
+        longest = len(game['name'])
+
 total = 0
 
 counter_notime = 0
@@ -69,14 +74,14 @@ print(r"""
 print("by Emre Catalagac\n")
 
 for game in games:
-    print(game['name'], end=" | ")
+    print(game['name'].ljust(longest), end=" | ")
     if game['lastPlayed'] != 0:
-        print(datetime.fromtimestamp(game['lastPlayed']).strftime("%d %B %Y"), end=" | ")
+        print(datetime.fromtimestamp(game['lastPlayed']).strftime("%d %B %Y").ljust(17), end=" | ")
     else:
-        print("No data", end=" | ")
+        print("No data".ljust(17), end=" | ")
         total_notime = total_notime + game['size']
         counter_notime = counter_notime + 1
-    print(format_size(game['size']))
+    print(format_size(game['size']).rjust(10))
     total = total + game['size']
 
 print(f"{len(games)} games installed, {format_size(total)} total")
